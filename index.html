@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Site web de Landry Ntebou, développeur logiciel: projets, compétences, parcours et contact. Recherche un stage ou un poste junior.">
+<title>Landry Ntebou</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Mise en page: une colonne de lecture centrée, héros en deux zones (présentation + extrait de la chaîne de compilation), cartes de projets en grille. */
+:root {
+  --bg: #0e1622;
+  --surface: #152133;
+  --surface-2: #1b2a40;
+  --line: #27384f;
+  --fg: #e8edf4;
+  --muted: #9bacc0;
+  --accent: #4dabf7;
+  --accent-ink: #0a1320;
+  --ok: #5ccf9a;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f7fb; --surface: #ffffff; --surface-2: #eaf0f7; --line: #d6dfeb;
+    --fg: #121d2b; --muted: #50627a; --accent: #0b68b5; --accent-ink: #ffffff; --ok: #12805a;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fb; --surface: #ffffff; --surface-2: #eaf0f7; --line: #d6dfeb;
+  --fg: #121d2b; --muted: #50627a; --accent: #0b68b5; --accent-ink: #ffffff; --ok: #12805a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; }
+.links { display: flex; gap: 6px 20px; align-items: center; flex-wrap: wrap; }
+.links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.links a:hover { color: var(--fg); }
+.theme { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 12px; font: 500 13px var(--font-body); cursor: pointer; }
+.theme:hover { color: var(--fg); border-color: var(--muted); }
+
+/* hero */
+.hero { padding-block: 64px 56px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--font-mono); color: var(--ok); margin-bottom: 20px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; }
+.role { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 3vw, 26px); color: var(--accent); margin: 0 0 20px; }
+.lead { color: var(--muted); max-width: 54ch; margin: 0 0 28px; font-size: 17px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { filter: brightness(1.1); }
+
+.term { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+.term-bar { display: flex; justify-content: space-between; padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); font: 500 12px var(--font-mono); color: var(--muted); }
+.term pre { margin: 0; padding: 16px; font: 400 13px/1.7 var(--font-mono); color: var(--fg); overflow-x: auto; }
+.term .c { color: var(--muted); } .term .k { color: var(--accent); } .term .g { color: var(--ok); }
+
+/* sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.card.wide { grid-column: 1 / -1; }
+.card .ctx { font: 500 12px var(--font-mono); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.card h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin: 0; }
+.card p { margin: 0; color: var(--muted); }
+.card ul { margin: 4px 0 0; padding-left: 18px; color: var(--fg); }
+.card li { margin-bottom: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.tag { font: 500 12px var(--font-mono); padding: 3px 9px; border-radius: 6px; background: var(--surface-2); color: var(--accent); border: 1px solid var(--line); }
+.note { color: var(--muted); font-size: 14px; margin-top: 20px; }
+
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.skills h3 { font: 500 13px var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.skills li { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
+.rows { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 28px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.row:first-child { padding-top: 0; }
+.when { font: 500 13px var(--font-mono); color: var(--muted); padding-top: 4px; }
+.row h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin: 0; }
+.where { color: var(--accent); font-size: 14px; margin: 2px 0 8px; }
+.row p, .row li { color: var(--muted); margin: 0; }
+.row ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.about-text p { margin: 0 0 16px; max-width: 62ch; }
+.facts { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; min-width: 0; }
+.facts dl { margin: 0; display: grid; gap: 12px; }
+.facts dt { font: 500 12px var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+.facts dd { margin: 2px 0 0; }
+.contact { display: grid; gap: 12px; max-width: 560px; }
+.mail { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.mail code { font: 500 16px var(--font-mono); background: var(--surface); border: 1px solid var(--line); padding: 9px 14px; border-radius: 8px; overflow-wrap: anywhere; user-select: all; }
+.copy { background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 9px 14px; font: 600 14px var(--font-body); cursor: pointer; }
+footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px 36px; }
+  .projects, .skills, .about { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .when { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Landry Ntebou</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#apropos">À propos</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Changer de thème">Thème</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="status"><i></i>Disponible pour un stage ou un poste junior</div>
+      <h1>Landry Ntebou</h1>
+      <p class="role">Développeur logiciel</p>
+      <p class="lead">Je termine mon baccalauréat en informatique à l'Université de Montréal (dernière session à l'hiver 2027). J'aime comprendre comment les choses fonctionnent de bas en haut: j'ai écrit un compilateur, un ramasse-miettes et une heuristique de recherche de séquences, et je mets en place des tests et de l'intégration continue pour que le code reste fiable.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Me contacter</a>
+        <a class="btn ghost" href="#projets">Voir mes projets</a>
+        <a class="btn ghost" href="CV_Landry_Ntebou.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Aperçu de la chaîne de compilation de mon projet">
+      <div class="term-bar"><span>compilateur.scm</span><span>Scheme → x86-64</span></div>
+<pre><span class="c">; lire → macro-expansion → génération</span>
+<span class="k">(define-macro</span> (my-or a b)
+  `(<span class="k">let</span> ((t ,a)) (<span class="k">if</span> t t ,b)))
+
+<span class="k">(define</span> (fib n)
+  (<span class="k">if</span> (&lt; n 2) n
+      (+ (fib (- n 1)) (fib (- n 2)))))
+
+<span class="c">; ramasse-miettes Cheney (C)</span>
+<span class="k">$</span> make bootstrap
+<span class="g">stage1 == stage2  ✓ point fixe</span></pre>
+    </div>
+  </div>
+
+  <section id="apropos">
+    <h2>À propos</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>Ce qui m'attire en développement logiciel, c'est de comprendre ce qui se passe sous le code qu'on écrit. Dans mes cours, j'ai construit un compilateur complet, de la lecture du programme jusqu'à l'assembleur, avec son propre ramasse-miettes. Ce travail m'a appris à découper un gros problème en étapes que je peux tester une à une.</p>
+        <p>J'aime aussi que le code soit vérifié automatiquement. Sur Apache Tika, j'ai mis en place des tests évalués par tests de mutation et un pipeline d'analyse statique qui a trouvé de vraies vulnérabilités. Je préfère un projet avec une bonne suite de tests à un projet rapide à écrire mais fragile.</p>
+        <p>En dehors des cours, je travaille chez McDonald's depuis 2024 et je suis chef de quart depuis juin 2026. J'y ai appris à organiser une équipe, à garder mon calme quand tout arrive en même temps et à expliquer clairement ce qu'on attend de chacun. Je joue au soccer et je lis pendant mon temps libre.</p>
+      </div>
+      <aside class="facts" aria-label="En bref">
+        <dl>
+          <dt>Études</dt><dd>Baccalauréat en informatique, Université de Montréal</dd>
+          <dt>Dernière session</dt><dd>Hiver 2027</dd>
+          <dt>Cherche</dt><dd>Stage et poste junior en développement logiciel</dd>
+          <dt>Langues</dt><dd>Français (bilingue), anglais (intermédiaire)</dd>
+          <dt>Lieu</dt><dd>Montréal, Québec</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <p class="sub">Réalisés dans le cadre de mes cours à l'Université de Montréal.</p>
+    <div class="projects">
+      <article class="card wide">
+        <span class="ctx">Compilation · IFT3065 · 2026</span>
+        <h3>Compilateur Scheme vers x86-64</h3>
+        <p>Un compilateur écrit en Scheme qui produit de l'assembleur x86-64, avec son propre environnement d'exécution en C.</p>
+        <ul>
+          <li>Données taguées, fermetures, variables globales et appels terminaux.</li>
+          <li>Ramasse-miettes stop-and-copy (Cheney) écrit en C, testé en forçant une collecte à chaque allocation.</li>
+          <li>Macros (<code>define-macro</code>) évaluées à la compilation, et interpréteur interactif avec <code>eval</code>.</li>
+          <li>Bootstrap: le compilateur se compile lui-même jusqu'à un point fixe. Plus de 290 tests automatisés.</li>
+        </ul>
+        <div class="tags"><span class="tag">Scheme</span><span class="tag">C</span><span class="tag">x86-64</span><span class="tag">Make</span><span class="tag">Git</span></div>
+      </article>
+
+      <article class="card">
+        <span class="ctx">Bio-informatique · IFT3295 · 2026</span>
+        <h3>PLAST, une heuristique de type BLAST</h3>
+        <p>Recherche de similarité entre séquences par « graine et extension ».</p>
+        <ul>
+          <li>Indexation de k-mers, graines espacées (PatternHunter), extension gloutonne et fusion des HSP.</li>
+          <li>Score en bits et E-value, comparaison avec BLASTN.</li>
+          <li>Autres travaux: assemblage de séquences, repliement d'ARN, alignement multiple en étoile.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Algorithmique</span><span class="tag">Programmation dynamique</span></div>
+      </article>
+
+      <article class="card">
+        <span class="ctx">Qualité du logiciel · IFT3913 · 2026</span>
+        <h3>Tests et CI sur Apache Tika</h3>
+        <p>Évaluer la qualité des tests et automatiser les vérifications d'un grand projet Java.</p>
+        <ul>
+          <li>Tests unitaires générés avec ChatUniTest, évalués par tests de mutation (PIT).</li>
+          <li>Workflow GitHub Actions avec analyse statique Semgrep: 7 vulnérabilités repérées, documentées et soumises par pull request.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">GitHub Actions</span><span class="tag">Semgrep</span><span class="tag">PIT</span></div>
+      </article>
+    </div>
+    <p class="note">Le code de ces travaux n'est pas publié: ce sont des travaux de cours. Je peux en présenter le fonctionnement en entrevue.</p>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences</h2>
+    <p class="sub">Ce que j'utilise dans mes projets.</p>
+    <div class="skills">
+      <div><h3>Langages</h3><ul><li>Python</li><li>Java</li><li>C</li><li>Scheme</li><li>Assembleur x86-64</li><li>SQL, HTML, CSS</li></ul></div>
+      <div><h3>Outils et pratiques</h3><ul><li>Git et GitHub</li><li>GitHub Actions (CI)</li><li>Make</li><li>Tests automatisés et tests de mutation</li><li>Analyse statique (Semgrep)</li></ul></div>
+      <div><h3>Domaines</h3><ul><li>Compilation</li><li>Gestion de la mémoire</li><li>Structures de données et algorithmes</li><li>Bases de données</li><li>Qualité du logiciel</li></ul></div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <h2>Parcours</h2>
+    <p class="sub">Formation et expérience de travail.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="when">2024 – 2027 (prévu)</div>
+        <div>
+          <h3>Baccalauréat en informatique</h3>
+          <div class="where">Université de Montréal</div>
+          <p>Dernière session à l'hiver 2027. Cours terminés, dont: compilation, bio-informatique, qualité du logiciel.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">06/2026 – aujourd'hui</div>
+        <div>
+          <h3>Chef de quart</h3>
+          <div class="where">McDonald's, Montréal</div>
+          <ul><li>Coordination d'une équipe de 4 à 10 personnes selon l'achalandage et formation des nouveaux employés.</li><li>Gestion des imprévus et respect des normes d'hygiène, de qualité et de sécurité.</li></ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">05/2024 – 06/2026</div>
+        <div>
+          <h3>Équipier</h3>
+          <div class="where">McDonald's, Montréal</div>
+          <p>Service rapide en équipe, application rigoureuse des règles d'hygiène et de sécurité.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Étés 2024 et 2025</div>
+        <div>
+          <h3>Commis d'entrepôt</h3>
+          <div class="where">McKesson Canada, Montréal</div>
+          <p>Préparation de commandes de médicaments, réapprovisionnement et vérification des produits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Je cherche un stage et un poste junior en développement logiciel. Écrivez-moi, je réponds rapidement.</p>
+    <div class="contact">
+      <div class="mail">
+        <code id="mail">landryntebou@gmail.com</code>
+        <button class="copy" id="copy" type="button">Copier</button>
+        <span id="copied" class="note" role="status" style="margin:0"></span>
+      </div>
+      <div><a href="https://www.linkedin.com/in/landryntebou-441959233" rel="noopener">Mon profil LinkedIn</a></div>
+      <div><a href="CV_Landry_Ntebou.pdf" target="_blank" rel="noopener">Mon CV en PDF</a></div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Landry Ntebou</span><span>Montréal, Québec</span></footer>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+  var out = document.getElementById("copied");
+  document.getElementById("copy").addEventListener("click", function () {
+    var txt = document.getElementById("mail").textContent;
+    function ok() { out.textContent = "Copié"; setTimeout(function () { out.textContent = ""; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("mail"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      out.textContent = "Sélectionné, copiez avec Ctrl+C";
+    }
+    try { navigator.clipboard.writeText(txt).then(ok, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
